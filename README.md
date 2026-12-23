@@ -5,7 +5,7 @@ Interactive research article · 23 December 2026
 
 Corresponding author · Joost C. F. de Winter ([j.c.f.dewinter@tudelft.nl](mailto:j.c.f.dewinter@tudelft.nl))
 
-Open [index.html](index.html) and select **Jump to replay**. The complete interactive article runs offline. It makes no external requests during replay.
+Open the [interactive article](https://joostdewinter.github.io/six-dial-gaze/) and select **Jump to replay**. The same page ([index.html](index.html)) also runs offline. It makes no external requests during replay.
 
 - **Group** overlays one blue dot per valid gaze position. Orange arcs show predicted shares across the six dials.
 - **Individual** follows a recorded operator across the available videos. The blue dot shows recorded gaze and the orange ring identifies the most probable dial. Figure 3 highlights the same operator.
