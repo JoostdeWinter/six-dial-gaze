@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Joost C. F. de Winter and Yke Bauke Eisma">
+  <meta name="date" content="2026-12-23">
+  <meta name="description" content="A 50 Hz model of visual sampling. Replay seven dial displays and compare predicted gaze with observations from two experiments.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Predicting gaze across six dials · De Winter &amp; Eisma</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+  <div class="mast"><span>Interactive article</span><a href="#replayFigure">Jump to replay ↓</a></div>
+  <h1>Predicting gaze across six dials</h1>
+  <div class="authors">Joost C. F. de Winter<sup aria-hidden="true">*</sup> <i>&amp;</i> Yke Bauke Eisma</div>
+  <div class="article-info">
+    <time datetime="2026-12-23">23 December 2026</time>
+    <span><span aria-hidden="true">*</span>Corresponding author &nbsp;<a href="mailto:j.c.f.dewinter@tudelft.nl" aria-label="Email Joost C. F. de Winter at j.c.f.dewinter@tudelft.nl">j.c.f.dewinter@tudelft.nl</a></span>
+  </div>
+</header>
+<noscript>Enable JavaScript for the replay and interactive figures. The article text and references are available below.</noscript>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>We examined how accurately pointer movements predict which of six dials an operator is viewing at a given instant. We reanalysed 595 recordings from 86 operators. A model of gaze shifts used delayed pointer motion, proximity to a threshold and dial position. We estimated five coefficients on six videos and predicted gaze every 20 ms in the seventh. The model identified the dial viewed by an individual in 39.2% of on-dial samples. The maximum for a single prediction shared by all operators was 42.0%. The model identified the most viewed dial at 73.4% of instants. The personalized model outperformed the fastest-pointer rule during sustained inspections. At dial changes both scored 26.1%. Individual calibration increased instantaneous accuracy by 0.31 percentage points and more than halved the error in total glance rate. An operator’s mean rate on other videos predicted the total almost as well. For individual dials, the calibrated model reduced the error by 26% relative to the operator’s mean for each bandwidth.</p>
+</section>
+
+<section id="introduction">
+  <h2>Introduction</h2>
+  <p>Senders <a href="#ref1">[1]</a> found that operators sampled dials of higher bandwidth more frequently. Bandwidth denotes the highest frequency present in the pointer signal. In his conditional sampling model, the time until the next inspection also depended on the pointer position at the preceding inspection <a href="#ref2">[2]</a>, <a href="#ref3">[3]</a>.</p>
+  <p>Eisma et al. <a href="#ref4">[4]</a> determined, for each video frame, the percentage of operators looking at each dial and related this percentage to pointer angle, velocity and estimated time to threshold crossing. In a subsequent experiment, restricting peripheral vision reduced the effect of bandwidth on viewing time <a href="#ref5">[5]</a>. These findings suggest that motion in peripheral vision attracts gaze and that proximity to the threshold prolongs an inspection.</p>
+  <p>Agreement in mean sampling rate does not establish agreement in the timing of inspections. We extended the frame-by-frame analyses by predicting the dial viewed throughout a video excluded from model fitting. At each instant, the model used its own preceding predictions and delayed pointer readings. We examined whether motion and threshold proximity account for the timing of inspections, and whether an operator’s behaviour in other videos improves predictions of where and how often that operator looks.</p>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p><strong>Participants and task.</strong> Operators pressed a key whenever a pointer crossed a marked threshold. In the first experiment, 86 operators each viewed four to seven 90-s videos, yielding 595 recordings <a href="#ref4">[4]</a>, <a href="#ref6">[6]</a>. In the second, 33 other operators viewed the first 60 s of the same videos with unrestricted vision and with a gaze-contingent window 8.3° in diameter <a href="#ref5">[5]</a>, <a href="#ref7">[7]</a>.</p>
+  <p><strong>Model.</strong> At 20 ms intervals, the model calculated the probability of viewing each dial, conditional on viewing any dial. All six dials were initially equiprobable. For each possible current dial and elapsed inspection time, it calculated the probability of leaving and, given a departure, the probability of selecting each alternative. With unrestricted vision, we summed the probabilities over six dials and 13 duration classes at every step. For the restricted-vision condition, we simulated scanpaths to keep track of previously seen motion.</p>
+  <p>The model used pointer readings delayed by 180 ms. With unrestricted vision, motion was available across the display and pointer angle only at the dial under inspection. With restricted vision, the model retained earlier motion estimates for the five hidden dials. It received no bandwidth or effort labels. Neither future pointer positions nor recorded gaze from the test video entered the calculation.</p>
+
+<div id="replayFigure" class="plate" role="group" aria-labelledby="replayCaption">
+  <div class="experiment">
+  <div class="controls">
+    <select id="video" aria-label="Video"></select>
+    <select id="view" aria-label="Prediction for">
+      <option value="group">Group</option>
+      <option value="individual">Individual</option>
+      <option value="example">Simulated operator</option>
+    </select>
+    <select id="operator" aria-label="Recorded operator" hidden></select>
+    <span id="coverage" class="note"></span>
+    <label class="toggle"><input id="personal" type="checkbox" role="switch" checked>Personalize</label>
+  </div>
+  <div id="sampleWalk" hidden>
+    <div><b>One movement across the top row</b><span>Three consecutive gaze samples, 20 ms apart. The centre dial receives one sample.</span></div>
+    <div id="sampleSteps" role="group" aria-label="Inspect the three recorded gaze positions">
+      <button data-frame="892">17.84 s · Left</button>
+      <button data-frame="893">17.86 s · Centre</button>
+      <button data-frame="894">17.88 s · Right</button>
+    </div>
+    <button id="sampleClose" aria-label="Close fly-through example">Close</button>
+  </div>
+  <div class="arena">
+    <div>
+      <div class="screen">
+        <div id="dials" role="group" aria-label="Select one of the six dials"></div>
+        <canvas id="markers" width="1920" height="1080" aria-label="Recorded gaze positions"></canvas>
+      </div>
+      <div class="legend"><span class="observed" id="observedKey">Recorded gaze</span><span class="predicted" id="predictionKey">Predicted share</span><span class="threshold">Threshold</span></div>
+    </div>
+    <div class="monitor">
+      <div class="row"><strong id="focus"></strong><small id="slot"></small></div>
+      <div class="readings">
+        <div class="blue"><small id="firstLabel">Observed</small><b id="actual"></b></div>
+        <div class="orange"><small>Predicted</small><b id="predicted"></b></div>
+      </div>
+      <canvas id="timeline" tabindex="0" role="slider" aria-label="Gaze history and playhead, in seconds" aria-valuemin="0" aria-valuemax="89.98" aria-valuenow="8" aria-valuetext="8.00 seconds"></canvas>
+      <div class="stripKey" id="stripKey" hidden><span>On this dial</span><span>Other dial</span><span>Unassigned</span></div>
+      <div class="explain"><b id="state"></b><span id="insight"></span></div>
+    </div>
+  </div>
+  <div class="player">
+    <button id="play" class="primary">Play</button>
+    <output id="clock" aria-live="off">8.00 s</output>
+    <input id="seek" aria-label="Video position" type="range" min="0" max="4499" step="1" value="400">
+    <select id="speed" aria-label="Playback speed">
+      <option value=".1">0.1×</option><option value=".5">0.5×</option>
+      <option selected value="1">1×</option><option value="2">2×</option>
+    </select>
+    <button id="replay">Replay near miss</button>
+  </div>
+  <div id="adjust" hidden>
+    <div class="row"><b>Illustrative profile</b><button id="reset">Reset</button></div>
+    <div id="sliders"></div>
+    <p id="entryRate" class="note"></p>
+  </div>
+
+  <div class="live" aria-label="Live calculation">
+    <div class="row"><h3 id="liveHeading">Current dial</h3><span id="stamp"></span></div>
+    <div class="columns">
+      <div>
+        <p id="velocity"></p>
+        <div id="cueBars"></div>
+        <p id="release"></p>
+        <div class="row leave"><span>Chance of leaving in 20 ms</span><b id="leave"></b></div>
+        <p class="note">Proximity reflects the projected distance to the threshold. Timing reflects the estimated time to crossing. Motion contrast compares this dial’s activity with the six-dial mean.</p>
+      </div>
+      <div>
+        <h4>Destination probabilities following departure</h4>
+        <p class="formula">Score = motion + position − travel cost</p>
+        <table class="choices" aria-label="Destination scores and probability of choice given departure">
+          <thead><tr><th>Dial</th><th>Motion</th><th>Position</th><th>Cost</th><th>Score</th><th>Choice</th></tr></thead>
+          <tbody id="options"></tbody>
+        </table>
+        <p id="scoreNote" class="note"></p>
+      </div>
+    </div>
+  </div>
+  </div>
+  <p class="caption" id="replayCaption"><b>Figure 1.</b> <span class="printOnly" id="printFrame"></span><span id="replayNote"></span> Select a dial to inspect its calculation. Use the arrow keys on the timeline to step through samples. <button class="textLink" id="showTransit">Inspect a 20 ms fly-through</button></p>
+</div>
+
+<p><strong>Predictors.</strong> The model had five shared coefficients. One specified the baseline tendency to switch dials. A second weighted pointer speed and changes in velocity, which attracted gaze and prolonged inspection. A third weighted a combination of proximity to the threshold and estimated time to crossing. A reversal away from the threshold halved this influence. The remaining two coefficients favoured the middle column and shorter gaze shifts. We assumed that operators tend to scan locally when the current pointer is quiet. As its activity increases, distance weighs less in the choice of the next dial.</p>
+<p><strong>Estimation.</strong> We excluded one video at a time for all operators and estimated the coefficients on the other six videos. We applied the same coefficients to the corresponding video in the second experiment. For individual calibration, we used each operator’s three to six remaining recordings to estimate switching pace and three spatial preferences (centre versus sides, right versus left and bottom versus top). The personalized group prediction is the arithmetic mean of the individual probabilities at each instant.</p>
+
+<details class="supplement" id="definitions">
+  <summary>Variable definitions, coefficients and equations</summary>
+  <h3 id="fit">Shared coefficients</h3>
+  <table class="symbols" aria-label="Parameter estimates from the training videos">
+    <thead><tr><th>Coefficient</th><th>Value</th><th>Role in the calculation</th></tr></thead>
+    <tbody>
+      <tr><th>Motion <i>m</i></th><td id="weight-motion"></td><td>Weights the activity of a possible destination and the relative activity of the current dial.</td></tr>
+      <tr><th>Threshold <i>w</i></th><td id="weight-threshold"></td><td>Weights the tendency to stay near a possible crossing.</td></tr>
+      <tr><th>Pace <i>b</i></th><td id="weight-pace"></td><td>Baseline log odds of leaving in one step at full readiness and zero net influence of other cues.</td></tr>
+      <tr><th>Centre <i>c</i></th><td id="weight-centre"></td><td>Adds to the scores of the two centre dials.</td></tr>
+      <tr><th>Distance <i>λ</i></th><td id="weight-distance"></td><td>Penalizes longer movements most when the current pointer is quiet.</td></tr>
+    </tbody>
+  </table>
+  <p>The numbers change with the selected video because we excluded that video from fitting. The coefficients act on different scales. Their numerical sizes cannot rank the importance of the predictors.</p>
+  <p><b>Visual input.</b> Let <i>t</i> denote playback time in seconds and <i>u = t − 0.18</i> the latest available reading. At <i>u</i>, angle <i>θ</i> is the signed deviation from threshold in degrees, positive clockwise, rounded to 1°. For the unrounded angle <i>x</i>, velocity <i>v</i> uses the backward difference <i>[x(u) − x(u − 0.10)] / 0.10</i>. We rounded displacement to 0.001° before division and velocity to the nearest 5°/s. Fitting, evaluation and replay used the same rounded angles and velocities. The previous velocity <i>v₀</i> was measured 180 ms before <i>u</i>. At onset we extend the first angle backwards and use <i>v₀ = v</i> until the earlier reading exists.</p>
+  <p><b>Motion.</b> Activity <i>Q = ln(1 + (|v| + ½|v − v₀|)/20)</i> combines speed with change in velocity. The motion contrast in Figure 1 is <i>R = ½m(Qᵢ − mean Q)</i>, where <i>i</i> is the current dial and the mean covers all six. Positive contrast favours staying.</p>
+  <p><b>Threshold.</b> Extending the measured velocity for 270 ms gives a projected angle <i>φ = θ + 0.27v</i>, 90 ms beyond playback time. The first bar is proximity <i>A = exp(−|φ|/40)</i>. The estimated time from that projection to crossing is <i>τ = −φ/v</i> seconds. The second bar is a timing weight, largest for a crossing 0.4 s after the projection at a given speed.</p>
+  <div class="equation">B = |v|/(20 + |v|) × exp(−½((τ − 0.4)/0.4)²)</div>
+  <p>Negative values of <i>τ</i> are retained. The timing weight thus declines continuously after a projected crossing. At rest <i>B = 0</i>. The third bar is <i>H = (A + B)/2</i>. We halve <i>H</i> if the direction reverses and the pointer moves away from the line, meaning <i>vv₀ &lt; 0</i> and <i>θv &gt; 0</i>. After an isolated reversal this condition can persist for up to 180 ms, until both velocity readings have the same sign. The bars show cue strengths. Only the departure and choice percentages are probabilities.</p>
+  <p><b>Leaving.</b> For a glance of age <i>a</i> milliseconds, readiness <i>g</i> is <i>(a − 160)/100</i> limited to [0, 1]. The first possible switch occurs at 180 ms. The displayed probability averages over the model’s possible glance ages at the selected dial.</p>
+  <div class="equation">P(leave dial i in 20 ms) = g / [1 + exp(wH + R − b)]</div>
+  <p><b>Choice.</b> For each alternative <i>j</i>, motion contributes <i>mQⱼ</i>. Position <i>Lⱼ</i> is <i>c</i> in the middle column and zero elsewhere before personalization. Distance <i>Dᵢⱼ</i> is the separation of the two dial centres in horizontal column spacings. The cost is <i>λ exp(−Qᵢ)(Dᵢⱼ − 1)</i>.</p>
+  <div class="equation">Sⱼ = mQⱼ + Lⱼ − λ exp(−Qᵢ)(Dᵢⱼ − 1)</div>
+  <p>Choice is <i>exp(Sⱼ)</i> divided by the sum of the exponentials over the five destinations. In personalized group mode we average the scores for display and pool the predicted moves before calculating choice percentages. These percentages can therefore differ from those obtained directly from the displayed mean scores.</p>
+  <p><b>Estimation.</b> We jointly estimated the five coefficients by sequential least squares programming (SLSQP). We minimized the mean negative log probability of the recorded dial across on-dial samples subject to two equality constraints. The model had to match the mean total entry rate and the fraction of switches to horizontal or vertical neighbours in the training videos. For the latter constraint we retained uninterrupted visits of at least 100 ms and merged successive visits to the same dial. The training percentage of time on any dial (<span id="shareScale"></span>) only scales time estimates. To calibrate a person, we matched their total entries on the other videos and compared their row and column shares of on-dial time with the corresponding group shares. Log ratios give three independent position contrasts.</p>
+  <p><b>Restricted vision.</b> The window simulation requires 100 ms of uninterrupted visibility to measure speed after a switch, followed by the same 180 ms delay. Hidden dials retain half the mean of their last 25 measurable activity values, initially zero. A reversal requires continuous visibility. We simulated four batches of 4,098 paths per video in the window condition.</p>
+</details>
+  <p><strong>Accuracy and time.</strong> We assigned gaze to six 420 × 420 pixel areas centred on the dials at 50 Hz. Individual accuracy was the percentage of on-dial samples for which the most probable dial was the one viewed. Group accuracy was the percentage of instants for which the most probable dial was viewed by the largest number of operators. Ties received fractional credit. Time on dial was expressed as a percentage of the entire video.</p>
+  <p><strong>Glances and area entries.</strong> We obtained each operator’s glance counts from the original 2,000 Hz analysis <a href="#ref4">[4]</a>, <a href="#ref6">[6]</a>. The original analysis used a velocity threshold of 2,000 pixels/s and a minimum fixation duration of 40 ms. Successive fixations on the same dial counted once. At 50 Hz we counted the first assigned dial and every subsequent change of dial, skipping gaps. This entry count includes movements through a dial area during a saccade. We divided both counts by video duration. The replay and accuracy analyses use the entry-based fit. To predict glance rates, we recalibrated only the switching pace using the original glance counts from the training videos.</p>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <p>The shared model correctly predicted 39.2% of individual on-dial samples. Uniform guessing would yield 16.7%. Always selecting the 0.48 Hz dial yielded 29.1%, and selecting the fastest moving pointer with the same 180 ms delay yielded 32.2%. Selecting the dial viewed by the largest number of <em>other</em> operators yielded 40.4%. Including the operator being scored yielded 42.0%, the maximum for one common prediction at each instant in these recordings. Both of the latter comparisons use simultaneous gaze data.</p>
+
+  <div class="plate">
+    <div class="row plotbar"><h3>Table 1. Predictions for the held-out videos</h3><label class="toggle"><input id="personalResults" type="checkbox" role="switch" checked>Personalize</label></div>
+    <div class="tableWrap"><table class="results" aria-label="Prediction accuracy and mean absolute errors in the 2018 experiment">
+      <thead><tr><th>Operator settings</th><th>Individual<br>accuracy</th><th>Group<br>accuracy</th><th>Time per dial<br>error, pp</th><th>Total entry rate<br>error, entries/s</th><th>Total glance rate<br>error, glances/s</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table></div>
+    <p class="caption">Individual accuracy uses 2,511,366 on-dial samples. Group accuracy uses 31,500 instants. Errors are mean absolute differences across 595 recordings. Time errors are in percentage points (pp). Only the final column uses pace calibrated to fixation-based glances. The highlighted row applies to Figures 2 and 3.</p>
+  </div>
+
+  <p>At the first sample after a change of dial, accuracy was 26.1% for both the personalized model and the fastest-pointer rule. For samples 500 to less than 1,000 ms into the ensuing visit, the respective accuracies were 57.8% and 38.5%. Only sustained visits contributed to the latter comparison.</p>
+
+  <p>Time on dial increased from 7.8% at 0.03 Hz to 27.3% at 0.48 Hz. Glance rate increased from 0.201 to 0.482 glances/s, compared with personalized predictions of 0.232 and 0.494 glances/s (Figure 2). At effort level 7, gaze entered the 0.03 Hz dial area more often than the 0.48 Hz area (0.463 vs. 0.437 entries/s). The order reversed for fixation-based glances (0.252 vs. 0.429 glances/s). The 0.03 Hz dial occupied the upper middle position (see <a href="#routeExamples">Figure 6</a>).</p>
+
+  <div class="plate" role="group" aria-labelledby="trendsCaption">
+    <div class="row plotbar">
+      <div class="legend"><span class="observed">Observed</span><span class="predicted" id="seriesKey"></span></div>
+      <div class="pickers"><select id="measure" aria-label="Rate measure for Figures 2 and 3"><option value="glances">Glances</option><option value="entries">Area entries</option></select><label>Effort plots &nbsp;<select id="band" aria-label="Bandwidth for the effort plots"></select></label></div>
+    </div>
+    <div class="pair trends">
+      <figure aria-labelledby="bandTitle"><h3 id="bandTitle">By bandwidth</h3><div id="bandTime"></div><div id="bandRate"></div></figure>
+      <figure aria-labelledby="effortTitle"><h3 id="effortTitle">By effort level</h3><div id="effortTime"></div><div id="effortRate"></div></figure>
+    </div>
+    <p class="caption" id="trendsCaption"><b>Figure 2.</b> <span class="printOnly" id="printBand"></span>Each operator has equal weight in the bandwidth plots. <span class="onlineOnly">The rate selector changes Figures 2 and 3 together.</span> Glances require a fixation. Area entries include fly-throughs. Effort levels rank the seven layouts by expected gaze travel, from least to most. Each layout also has a different motion sequence.</p>
+  </div>
+
+  <p>Personal calibration reduced the mean absolute error in total glance rate from 0.276 to 0.130 glances/s. The error decreased for 74 of 86 operators. Using each operator’s mean rate on the other videos yielded a similar error of 0.133 glances/s. The model was more informative for individual dials. Compared with the operator’s own mean for each bandwidth, it reduced the error from 0.081 to 0.059 glances/s per dial, with smaller errors for 78 of 86 operators.</p>
+  <p>For time on dial, the mean correlation across operators for the 42 video–dial combinations increased from approximately zero with pace alone to <em>r</em> = 0.43 with spatial preferences (Figure 3).</p>
+
+  <div class="plate" role="group" aria-labelledby="profilesCaption">
+    <div class="row plotbar">
+      <h3 id="profileMode">Individual differences</h3>
+      <div class="pickers"><select id="profileMeasure" aria-label="Rate measure for Figures 2 and 3"><option value="glances">Glances</option><option value="entries">Area entries</option></select><select id="chartVideo" aria-label="Video for individual differences"></select><select id="chartBand" aria-label="Dial for individual differences"></select></div>
+    </div>
+    <div class="triplet" id="profiles"></div>
+    <p class="caption" id="profilesCaption"><b>Figure 3.</b> <span class="printOnly" id="printVideo"></span>Each point represents one operator in the selected video. The diagonal indicates equality. In Individual mode, the blue point identifies the selected operator if recorded in this video. The shared prediction is constant across operators, so a correlation cannot be computed.</p>
+  </div>
+
+  <p>At 400 ms after a near miss, 23.5% of operators looking at a dial were viewing the 0.48 Hz dial, compared with 38.5% after a crossing (Figure 4). The personalized model predicted 23.5% and 35.8%, respectively. With no reduction of the crossing cue upon reversal, the corresponding predictions were 35.9% and 36.0%. The mean absolute error across the 38 near misses decreased from 15.2 to 8.3 percentage points when the cue was halved.</p>
+
+  <div class="plate" role="group" aria-labelledby="eventCaption">
+    <div class="row plotbar">
+      <div class="legend"><span class="observed">Observed</span><span class="predicted">Personalized prediction</span></div>
+      <label class="toggle"><input type="checkbox" id="omit"><span class="noTurn">Add prediction without turn adjustment</span></label>
+    </div>
+    <div class="pair">
+      <figure aria-labelledby="turnsTitle"><h3 id="turnsTitle">Near misses <small>38 events</small></h3><div id="turnsPlot"></div></figure>
+      <figure aria-labelledby="crossTitle"><h3 id="crossTitle">Crossings <small>210 events</small></h3><div id="crossPlot"></div></figure>
+    </div>
+    <p class="caption" id="eventCaption"><b>Figure 4.</b> Percentage of on-dial viewers watching the 0.48 Hz dial. Zero marks closest approach or crossing. Near misses came within 10° without crossing in the 500 ms on either side. We classified events after making predictions. Both model curves use personalized predictions. After near misses, the observed and predicted curves fell below 40% at approximately 223 and 263 ms, respectively, by linear interpolation.</p>
+  </div>
+
+  <p>Over the same first 60 s of each video, individual accuracy with unrestricted vision was 38.8% in the first experiment and 36.2% in the second. Restricting peripheral vision in the second experiment reduced accuracy to 27.2%. The difference in viewing time between the highest and lowest bandwidths decreased from 14.3 to 5.8 percentage points. The model predicted a decrease from 16.5 to 8.4 percentage points (Figure 5).</p>
+
+  <div class="plate" role="group" aria-labelledby="windowCaption">
+    <div class="legend"><span class="observed">Observed</span><span class="predicted">Shared prediction</span></div>
+    <div class="pair"><figure aria-labelledby="fullTitle"><h3 id="fullTitle">Full vision</h3><div id="fullPlot"></div></figure><figure aria-labelledby="windowTitle"><h3 id="windowTitle">Gaze-contingent window</h3><div id="windowPlot"></div></figure></div>
+    <p class="caption" id="windowCaption"><b>Figure 5.</b> Time on each dial as a percentage of 60 seconds. Observations follow the second study’s 2,000 Hz analysis <a href="#ref5">[5]</a>. Both predictions use the shared 2018 coefficients. The simulation approximates the moving aperture by making only the inspected dial visible.</p>
+  </div>
+
+  <p>Across the seven videos, the 50 Hz analysis yielded 117,619 area entries compared with 105,412 fixation-based glances. During rapid movements between outer columns, a middle area was sampled more often on same-row than on diagonal movements for all 86 operators (Figure 6). Of the movements that entered a middle area, 98.9% contributed just one sample there. At effort level 7, such single samples accounted for 1,288 of 3,545 entries (36.3%) on the 0.03 Hz dial.</p>
+
+  <div class="plate routeExamples" id="routeExamples" role="group" aria-labelledby="routeTitle">
+    <h3 id="routeTitle">Gaze passing through a middle dial area</h3>
+    <div class="routePair">
+      <figure>
+        <div class="routeStat">
+          <h4>Same row</h4>
+          <span>6,402 of 8,436</span><strong>75.9%</strong>
+        </div>
+        <svg viewBox="0 0 1920 1080" role="img" aria-label="Three gaze samples from top left to top right. The second sample falls inside the top centre area.">
+          <g class="routeAreas">
+            <rect x="116" y="1" width="420" height="420"/>
+            <rect x="750" y="1" width="420" height="420"/>
+            <rect x="1385" y="1" width="420" height="420"/>
+            <rect x="116" y="659" width="420" height="420"/>
+            <rect x="750" y="659" width="420" height="420"/>
+            <rect x="1385" y="659" width="420" height="420"/>
+          </g>
+          <g class="routeFaces">
+            <circle cx="326" cy="211" r="158"/><circle cx="960" cy="211" r="158"/><circle cx="1595" cy="211" r="158"/>
+            <circle cx="326" cy="869" r="158"/><circle cx="960" cy="869" r="158"/><circle cx="1595" cy="869" r="158"/>
+          </g>
+          <polyline points="371,149.9 903.6,175.3 1473.2,181.9"/>
+          <g class="routeDots">
+            <circle cx="371" cy="149.9" r="32"/><circle cx="903.6" cy="175.3" r="32"/><circle cx="1473.2" cy="181.9" r="32"/>
+          </g>
+        </svg>
+        <figcaption>One sample on the upper middle dial.</figcaption>
+        <button id="showSameRow" type="button" aria-controls="sampleWalk">Replay 33.10–33.14 s</button>
+      </figure>
+      <figure>
+        <div class="routeStat">
+          <h4>Diagonal</h4>
+          <span>1,449 of 4,990</span><strong>29.0%</strong>
+        </div>
+        <svg viewBox="0 0 1920 1080" role="img" aria-label="Three gaze samples from top left to bottom right. The second sample falls between the two middle areas.">
+          <g class="routeAreas">
+            <rect x="116" y="1" width="420" height="420"/>
+            <rect x="750" y="1" width="420" height="420"/>
+            <rect x="1385" y="1" width="420" height="420"/>
+            <rect x="116" y="659" width="420" height="420"/>
+            <rect x="750" y="659" width="420" height="420"/>
+            <rect x="1385" y="659" width="420" height="420"/>
+          </g>
+          <g class="routeFaces">
+            <circle cx="326" cy="211" r="158"/><circle cx="960" cy="211" r="158"/><circle cx="1595" cy="211" r="158"/>
+            <circle cx="326" cy="869" r="158"/><circle cx="960" cy="869" r="158"/><circle cx="1595" cy="869" r="158"/>
+          </g>
+          <polyline points="373.2,206.4 920.6,491.6 1476.9,736.8"/>
+          <g class="routeDots">
+            <circle cx="373.2" cy="206.4" r="32"/><circle cx="920.6" cy="491.6" r="32"/><circle cx="1476.9" cy="736.8" r="32"/>
+          </g>
+        </svg>
+        <figcaption>One sample between the two middle dials.</figcaption>
+        <button id="showDiagonal" type="button" aria-controls="sampleWalk">Replay 20.32–20.36 s</button>
+      </figure>
+    </div>
+    <p class="caption"><b>Figure 6.</b> Gaze stayed on each outer dial for at least 100 ms. At most 140 ms separated the last sample on one outer dial and the first on the other. Percentages give the fraction with a sample in either middle area. The examples show Operator 03 in Video 5. Squares mark scoring areas. Dots are 20 ms apart.</p>
+  </div>
+
+  <details class="supplement" id="comparisons">
+    <summary>Glance rates, scanpaths and model comparisons (Tables 2 and 3)</summary>
+    <h3>Individual differences in glance rate</h3>
+    <p>For each held-out video we adjusted the shared pace to match the mean total glance rate across training recordings. We then estimated each operator’s pace from their own remaining recordings. The other four shared coefficients and the three individual position contrasts were unchanged. We compared these predictions with the operator’s mean for each bandwidth across the same training recordings.</p>
+    <p>Relative to these means, the reduction in absolute error was 0.003 glances/s for the total (95% interval −0.001 to 0.007) and 0.021 glances/s per dial (0.018 to 0.025). We resampled operators as in Table 2. For the separate entry-based analysis, calibration reduced total rate error from 0.309 to 0.157 entries/s, with lower mean errors for 70 of 86 operators.</p>
+    <h3>Movements across the middle column</h3>
+    <p>We compared consecutive runs of at least five samples on opposite outer columns. We required valid coordinates throughout the transfer and at most 140 ms between the last sample on the first dial and the first on the second. The denominator included movements that missed both middle areas. A sustained middle visit formed a separate endpoint.</p>
+    <p>We matched movements by operator, video, starting dial and elapsed time. Across 1,520 equally weighted combinations with both routes, the middle area was sampled 45.4 percentage points more often on same-row movements. Changing the minimum duration at either end from 100 ms to 60 or 140 ms gave similar results.</p>
+    <h3>Predicting the destination of a known switch</h3>
+    <p>For 117,024 switches, we supplied the time of the switch and the preceding dial. Of the five remaining dials, the shared model selected the correct one in 40.3% of cases. Selecting the most common destination from that position in the other six videos yielded 38.7%. Selecting the fastest remaining pointer yielded 33.1%. Random choice would yield 20%.</p>
+    <p>After discarding uninterrupted visits shorter than 100 ms and merging consecutive visits to the same dial, 106,125 switches remained. Applying the same filter to the training transitions, the corresponding accuracies were 38.8%, 26.6% and 36.0%. The 100 ms criterion is a sensitivity check. The original study used a velocity-based fixation filter <a href="#ref4">[4]</a>.</p>
+    <h3>Pointer reversals and fixed constants</h3>
+    <p>For the shared model, retaining all or none of the crossing cue after reversal yielded predicted shares of 36.8% or 10.6%, respectively, 400 ms after a near miss. With the five coefficients fixed in each fold, we selected the retained fraction from 0 to 1 in steps of 0.1 by maximizing the likelihood of all assigned samples in the six training videos. Each fold selected 0.4. This yielded a mean of 20.4% in the excluded videos and a mean absolute error of 8.1 percentage points across events, compared with 8.3 points for the fixed fraction of 0.5.</p>
+    <p>We varied the delay (140 or 220 ms), projection interval (220 or 320 ms) and angular scale (30° or 50°) one at a time, keeping the coefficients fixed. Individual accuracy changed by at most 0.20 percentage points.</p>
+    <div class="row plotbar"><h3>Table 2. Number of shared coefficients</h3><select id="cohort" aria-label="Study for comparison"><option value="2018">2018 · Full vision</option><option value="2024_full">2024 · Full vision</option></select></div>
+    <div class="tableWrap"><table class="results" aria-label="Shared model performance by number of fitted coefficients">
+      <thead><tr><th>Fitted terms</th><th>Individual<br>accuracy</th><th>Group<br>accuracy</th><th>Per-dial error<br>entries/s</th><th>Switches to<br>neighbours</th><th>Neighbour share<br>error, pp</th></tr></thead>
+      <tbody id="sizes"></tbody></table>
+    </div>
+    <p class="note" id="neighborNote"></p>
+    <p>For this analysis, neighbours are adjacent horizontally or vertically. We retained visits of at least 100 ms and merged successive visits to the same dial. The final column averages absolute differences across the seven videos. All fitted models matched the training entry rate. Those with distance also matched the training share of switches to neighbours. The fastest-pointer rule gives a selection at each instant without specifying a glance process.</p>
+    <p><span id="intervalNote"></span> The 95% intervals are based on 5,000 resamples of operators with their recordings kept together. The videos and fitted predictions were held fixed. The intervals exclude uncertainty due to model selection and refitting.</p>
+    <h3>Table 3. Individual accuracy under alternative destination rules</h3>
+    <div class="tableWrap"><table class="results" aria-label="Individual accuracy of four destination rules">
+      <thead><tr><th>Destination rule</th><th>2018 full</th><th>2024 full</th><th>2024 window</th></tr></thead><tbody id="transfer"></tbody>
+    </table></div>
+    <p>We held the rule for leaving a dial fixed. Risk is the estimated probability that a pointer now lies on the opposite side of the threshold from its last observed position. The risk and combined rules estimate bandwidth from earlier visible speeds. The adapted conditional sampling model (CSM-2) receives the true bandwidth and favours dials above a fitted risk criterion, or the largest risk when none qualifies <a href="#ref2">[2]</a>, <a href="#ref3">[3]</a>. We used the same number of simulated paths as in the window condition for the history-dependent rules.</p>
+  </details>
+</section>
+
+<section id="discussion">
+  <h2>Discussion</h2>
+  <p>The shared model approached the highest accuracy attainable with a common prediction for all operators. Much of this agreement concerned sustained inspections. At the instant of a switch, the personalized model performed about as well as selecting the fastest pointer. An operator’s sampling rate may be predictable even when the timing of individual switches is uncertain.</p>
+  <p>As Eisma et al. <a href="#ref4">[4]</a> observed, gaze can pass through a dial area during a saccade. The effect on entry counts depends on the scanpath. At effort level 7, brief passages through the middle column help explain the apparent preference for the slowest dial. Counting these movements as two switches can also make the next dial appear easier to predict from the preceding position (see <a href="#comparisons" id="showChoices">additional analyses</a>). A single 50 Hz sample cannot establish whether the operator inspected that dial.</p>
+  <p>The bandwidth effect weakened under restricted vision, consistent with the role of peripheral motion proposed by Eisma et al. <a href="#ref5">[5]</a>. The shorter videos alone cannot explain the difference between experiments under full vision. We cannot distinguish differences between cohorts from differences in recording procedures.</p>
+  <p>The reversal rule reproduced the mean percentage viewing the dial 400 ms after a near miss. The predicted curve fell below 40% about 40 ms later than the observed curve. This difference depends on the chosen percentage and does not estimate an individual response latency.</p>
+  <p>The four-coefficient model with centre preference achieved slightly higher instantaneous accuracy than the five-coefficient model in both experiments (Table 2). We retained distance because it reduced the error in the percentage of switches to neighbours from 13.9 to 2.9 percentage points in the first experiment. Adding estimated crossing risk to the destination rule did not improve individual accuracy (Table 3).</p>
+  <p>The model has five fitted shared coefficients and several fixed assumptions. The 180 ms delay and minimum inspection time approximate perceptual and motor constraints. We fixed the relative weights of speed and velocity change, projection interval, angular scale, timing constants, reversal factor and memory rule during model development. Development drew on these recordings, so cross-validation does not account for these choices. Calibration could include later recordings, and the second experiment reused the same pointer sequences. Prospective validation requires prior calibration and new sequences.</p>
+</section>
+
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p>The model captured the distribution of gaze during sustained inspections. The destination of an individual switch remained difficult to predict. An operator’s previous glance rate predicted their overall pace. The model helped predict how they distributed those glances among dials.</p>
+</section>
+
+<footer>
+  <h2 id="acknowledgements">Acknowledgements</h2>
+  <p>We acknowledge OpenAI’s <strong>GPT-6.3 Astra</strong> for assistance with model implementation, numerical checks, interactive visualizations and preparation of the manuscript.</p>
+  <h2 id="references">References</h2>
+  <ol>
+    <li id="ref1">Senders, J. W. (1964). The human operator as a monitor and controller of multidegree of freedom systems. <i>IEEE Transactions on Human Factors in Electronics, HFE-5</i>(1), 2–5. <a href="https://doi.org/10.1109/THFE.1964.231647">doi:10.1109/THFE.1964.231647</a></li>
+    <li id="ref2">Senders, J. W. (1983). <a href="https://research.tilburguniversity.edu/en/publications/visual-sampling-processes/"><i>Visual sampling processes</i></a>. Doctoral dissertation, Tilburg University.</li>
+    <li id="ref3">Eisma, Y. B., Hancock, P. A., &amp; de Winter, J. C. F. (2023). On Senders’s models of visual sampling behavior. <i>Human Factors, 65</i>(5), 723–736. <a href="https://doi.org/10.1177/0018720820959956">doi:10.1177/0018720820959956</a></li>
+    <li id="ref4">Eisma, Y. B., Cabrall, C. D. D., &amp; de Winter, J. C. F. (2018). Visual sampling processes revisited: Replicating and extending Senders (1983) using modern eye-tracking equipment. <i>IEEE Transactions on Human-Machine Systems, 48</i>(5), 526–540. <a href="https://doi.org/10.1109/THMS.2018.2806200">doi:10.1109/THMS.2018.2806200</a></li>
+    <li id="ref5">Eisma, Y. B., Bakay, A., &amp; de Winter, J. (2024). Expectancy or salience?—Replicating Senders’ dial-monitoring experiments with a gaze-contingent window. <i>Human Factors, 66</i>(6), 1770–1785. <a href="https://doi.org/10.1177/00187208231176148">doi:10.1177/00187208231176148</a></li>
+    <li id="ref6">Eisma, Y. B., Cabrall, C. D. D., &amp; de Winter, J. C. F. (2018). <i>Supplementary data for Visual sampling processes revisited</i> [Data set]. 4TU.ResearchData. <a href="https://doi.org/10.4121/uuid:63affb79-d408-4f5b-9b79-8238dd42fa76">doi:10.4121/uuid:63affb79-d408-4f5b-9b79-8238dd42fa76</a> · <a href="https://doi.org/10.4121/resource:terms_of_use">General Terms of Use</a></li>
+    <li id="ref7">Eisma, Y. B., Bakay, A., &amp; de Winter, J. (2025). <i>Supplementary data for Expectancy or Salience?</i> (Version 2) [Data set]. 4TU.ResearchData. <a href="https://doi.org/10.4121/01e73f2d-0f91-4a20-829c-8c678d3f8663.v2">doi:10.4121/01e73f2d-0f91-4a20-829c-8c678d3f8663.v2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+  </ol>
+  <p class="note">The replay includes recoded 50 Hz gaze recordings from the 2018 experiment. Blue markers show filtered gaze coordinates when available. The prediction concerns the dial being viewed. The original participant identifiers and demographic variables are omitted.</p>
+</footer>
+</article>
+</main>
+{{REPLAYS}}
+<script id="articleData" type="application/json">{{DATA}}</script>
+<script>
+"use strict";
+{{MODEL}}
+{{RECORDINGS}}
+const article = JSON.parse(document.getElementById("articleData").textContent);
+const element = id => document.getElementById(id);
+{{FIGURES}}
+{{REPLAY}}
+</script>
+</body>
+</html>

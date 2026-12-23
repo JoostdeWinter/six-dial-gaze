@@ -1,0 +1,5 @@
+* text=auto eol=lf
+index.html linguist-generated=true
+data/*.csv linguist-generated=true
+data/summary.json linguist-generated=true
+data/gaze-*.json linguist-generated=true

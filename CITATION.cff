@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this interactive article and the source studies listed in the README."
+title: "Predicting gaze across six dials"
+type: software
+date-released: "2026-12-23"
+authors:
+  - family-names: "de Winter"
+    given-names: "Joost C. F."
+    email: "j.c.f.dewinter@tudelft.nl"
+  - family-names: "Eisma"
+    given-names: "Yke Bauke"
+abstract: "An interactive reanalysis of visual sampling in a six-dial task, with a 50 Hz gaze model, a restricted-vision simulation and comparisons against individual and pooled eye-tracking observations."
+keywords:
+  - visual sampling
+  - eye tracking
+  - human factors
+  - gaze prediction
