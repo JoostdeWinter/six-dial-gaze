@@ -1,11 +1,11 @@
 # Predicting gaze across six dials
 
 **Joost C. F. de Winter & Yke Bauke Eisma**  
-Interactive research article · 23 December 2026
+Interactive working paper · 23 December 2026
 
 Corresponding author · Joost C. F. de Winter ([j.c.f.dewinter@tudelft.nl](mailto:j.c.f.dewinter@tudelft.nl))
 
-Open the [interactive article](https://joostdewinter.github.io/six-dial-gaze/) and select **Jump to replay**. The same page ([index.html](index.html)) also runs offline. It makes no external requests during replay.
+Open the [working paper](https://joostdewinter.github.io/six-dial-gaze/) and select **Jump to replay**. The same page ([index.html](index.html)) also runs offline. It makes no external requests during replay.
 
 - **Group** overlays one blue dot per valid gaze position. Orange arcs show predicted shares across the six dials.
 - **Individual** follows a recorded operator across the available videos. The blue dot shows recorded gaze and the orange ring identifies the most probable dial. Figure 3 highlights the same operator.
@@ -13,7 +13,7 @@ Open the [interactive article](https://joostdewinter.github.io/six-dial-gaze/) a
 
 ## Research question
 
-Eisma et al. (2018) related the percentage of operators looking at each dial to the pointer signal at each video frame. We examine whether a model can predict an operator’s dial every 20 ms throughout a video excluded from fitting. We distinguish instantaneous prediction from prediction of each operator’s sampling rate.
+Models of visual sampling have been validated on how often and how long operators view each instrument. Eisma et al. (2018) related the percentage of operators looking at each dial to the pointer signal at each video frame. We examine whether a model can predict an operator’s dial every 20 ms throughout a video excluded from fitting. We compare its accuracy with the maximum for a single prediction shared by all operators, and we distinguish instantaneous prediction from prediction of each operator’s sampling rate.
 
 The first experiment contributed 595 recordings from 86 operators watching seven 90-second videos. In the second, 33 other operators saw the first minute of the same stimuli with full or restricted vision.
 
@@ -57,7 +57,7 @@ These are exploratory results. The model design drew on the available data. The 
 
 ## Rebuild and verify
 
-The checked-in article is also the entry point for GitHub Pages when serving the repository root. Edit the sources under [src](src), then run the following commands from the root. Building uses only the Python 3.10+ standard library. The numerical tests use NumPy, the JavaScript checks use Node.js 20+ and the window experiment requires a C++17 compiler.
+The checked-in page is also the entry point for GitHub Pages when serving the repository root. Edit the sources under [src](src), then run the following commands from the root. Building uses only the Python 3.10+ standard library. The numerical tests use NumPy, the JavaScript checks use Node.js 20+ and the window experiment requires a C++17 compiler.
 
 ```sh
 python build.py
@@ -89,4 +89,4 @@ The distribution includes individual behavioural records and fitted profiles und
 
 The code is available under the [MIT licence](LICENSE). This covers `build.py`, the `python` and `tests` folders, and the scripts and style sheet in `src`. The data, including the recordings embedded in `index.html`, keep the terms of their sources.
 
-The byline and [citation metadata](CITATION.cff) refer to this interactive reanalysis. Cite the underlying studies and data when using their contributions. We acknowledge OpenAI’s **GPT-6.3 Astra** for assistance with model implementation, numerical checks, interactive visualizations and preparation of the manuscript.
+The byline and [citation metadata](CITATION.cff) refer to this interactive reanalysis. Cite the underlying studies and data when using their contributions. We acknowledge OpenAI’s **GPT-6.3 Astra** for assistance with model implementation, numerical checks, interactive visualizations and preparation of the manuscript, and Anthropic’s **Claude Opus 5.6** for assistance with the literature and the text.
