@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this working paper and the source studies listed in the README."
 title: "Predicting gaze across six dials"
 type: software
-date-released: "2026-12-23"
+date-released: "2026-12-24"
 url: "https://joostdewinter.github.io/six-dial-gaze/"
 repository-code: "https://github.com/JoostdeWinter/six-dial-gaze"
 authors:

@@ -13,22 +13,25 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.5 var(--font);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 main { width: min(1000px, 94%); margin: 0 auto; padding: 28px 0 60px }
-article { --column: 748px }
+article { --column: 720px }
 header, section > h2, section > p, footer, .supplement { max-width: var(--column); margin-inline: auto }
 section, footer { margin-top: 37px }
 section > p, footer > p {
-  margin: 12px auto 0;
+  margin: 15px auto 0;
   font-size: 18px;
   line-height: 1.55;
   text-wrap: pretty;
 }
 section > p strong { font-weight: 650 }
-section > p a { font-size: .9em; text-decoration: underline; text-decoration-thickness: 1px; white-space: nowrap }
-section > p a:hover { text-decoration: underline }
+section > p a { font-size: .9em; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: #999; white-space: nowrap }
+section > p a:hover { text-decoration-color: currentColor }
+#showChoices { font-size: inherit; white-space: normal }
 section > h2 { margin-inline: auto }
 #abstract { margin-top: 26px }
 #abstract h2 { font-size: 23px }
@@ -243,9 +246,11 @@ figure output .gray::before { border-top-style: dotted }
 .leave b { font-size: 20px; color: var(--ink) }
 .formula { margin: 5px 0; font-size: 14px; color: var(--ink) }
 details.supplement { margin: 20px auto; padding-block: 12px; border-block: 1px solid #bbb; font-size: 15px }
+details.supplement[open] { border-left: 3px solid #bbb; padding-left: 18px }
 .supplement h3 { font-size: 17px; margin: 20px 0 4px }
 .supplement .plotbar > h3 { margin-top: 0 }
-.supplement .equation { padding: 13px 15px; background: var(--pale); color: var(--ink); margin: 12px 0; font: italic 19px/1.5 var(--font) }
+.supplement .equation { padding: 13px 15px; background: var(--pale); color: var(--ink); margin: 12px 0; font: 19px/1.5 var(--font) }
+.supplement sub { font-size: .72em; line-height: 0 }
 .supplement .symbols { margin-top: 8px; text-align: left; font-size: 14px; line-height: 1.4 }
 .supplement .symbols th, .supplement .symbols td { padding: 10px 6px }
 .symbols tr > :first-child { width: 23% }

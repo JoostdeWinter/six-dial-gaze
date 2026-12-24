@@ -1,7 +1,7 @@
 # Predicting gaze across six dials
 
 **Joost C. F. de Winter & Yke Bauke Eisma**  
-Interactive working paper · 23 December 2026
+Interactive working paper · 24 December 2026
 
 Corresponding author · Joost C. F. de Winter ([j.c.f.dewinter@tudelft.nl](mailto:j.c.f.dewinter@tudelft.nl))
 
